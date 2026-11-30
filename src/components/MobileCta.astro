@@ -1,0 +1,68 @@
+---
+import { brand } from "../data/site";
+---
+<div class="mcta" data-mcta aria-hidden="true">
+  <a class="btn mcta__quote" href="#quote" data-quote-link tabindex="-1">Request a quote</a>
+  <a class="btn btn--quiet mcta__call" href={brand.phoneHref} tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+    <span>Call</span>
+  </a>
+</div>
+
+<script>
+  // Phone-width quote bar. Out of the way while the hero's own buttons are on
+  // screen and while the quote form itself is visible.
+  const bar = document.querySelector<HTMLElement>("[data-mcta]")!;
+  const links = [...bar.querySelectorAll("a")];
+  const quote = document.getElementById("quote")!;
+  let quoteVisible = false;
+  const mq = window.matchMedia("(max-width: 760px)");
+  const update = () => {
+    const show = mq.matches && window.scrollY > window.innerHeight * 0.45 && !quoteVisible;
+    bar.classList.toggle("is-shown", show);
+    document.documentElement.classList.toggle("mcta-on", show);
+    bar.setAttribute("aria-hidden", String(!show));
+    links.forEach((a) => (a.tabIndex = show ? 0 : -1));
+    document.documentElement.style.setProperty("--mcta-space", mq.matches ? "4.75rem" : "0px");
+  };
+  new IntersectionObserver((e) => {
+    quoteVisible = e[0].isIntersecting;
+    update();
+  }, { rootMargin: "0px 0px -30% 0px" }).observe(quote);
+  window.addEventListener("scroll", update, { passive: true });
+  mq.addEventListener("change", update);
+  update();
+</script>
+
+<style>
+  .mcta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: none;
+    gap: 0.6rem;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: rgb(29 33 38 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 -1px 0 rgb(255 255 255 / 0.08);
+    transform: translateY(110%);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .mcta.is-shown {
+    transform: none;
+  }
+  .mcta__quote {
+    flex: 1;
+  }
+  .mcta__call {
+    padding-inline: 1rem;
+  }
+  @media (max-width: 760px) {
+    .mcta {
+      display: flex;
+    }
+  }
+</style>

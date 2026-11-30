@@ -1,0 +1,368 @@
+---
+// The signature moment: a slate roof assembles from overhead as the visitor
+// scrolls. The first frame is a static poster so something real is on screen
+// before Three.js loads; the canvas fades in over it once it has rendered.
+import { asset } from "../data/site";
+
+const steps = [
+  { title: "Stripped to the rafters", text: "Old covering off and every timber checked before anything new goes on." },
+  { title: "Breathable membrane", text: "Laid from the eaves up, each run lapping the one below." },
+  { title: "Battens at gauge", text: "One under the head of every course, spaced to the slate." },
+  { title: "Slate, eaves to ridge", text: "Laid in broken bond so every joint is covered by the slate beneath." },
+  { title: "Ridge and lead", text: "The last pieces on. The roof is weathertight." },
+];
+---
+<section id="top" class="asm" data-asm aria-labelledby="hero-title">
+  <div class="asm__stage" data-stage>
+    <div class="asm__visual" data-visual>
+      <picture class="asm__poster asm__poster--start" data-poster-start>
+        <source media="(max-aspect-ratio: 1/1)" srcset={asset("/img/roof-start-portrait.jpg")} />
+        <img src={asset("/img/roof-start-landscape.jpg")} alt="" fetchpriority="high" decoding="async" />
+      </picture>
+      <picture class="asm__poster asm__poster--end" data-poster-end>
+        <source media="(max-aspect-ratio: 1/1)" srcset={asset("/img/roof-end-portrait.jpg")} />
+        <img src={asset("/img/roof-end-landscape.jpg")} alt="" loading="lazy" decoding="async" />
+      </picture>
+      <canvas class="asm__canvas" data-canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="asm__scrim" aria-hidden="true"></div>
+
+    <div class="asm__layer on-dark">
+      <div class="hero" data-hero>
+        <p class="tag hero__tag">Full slate re-roofs across Leeds and West Yorkshire</p>
+        <h1 id="hero-title" class="hero__title">A slate roof, rebuilt from the rafters up.</h1>
+        <p class="hero__lead">
+          When patching stops working, we strip the old roof and lay it again properly: new membrane, new battens, and slate from the eaves to the ridge.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#quote" data-quote-link>Request a quote</a>
+          <a class="btn btn--ghost" href="#work">View our work</a>
+        </div>
+      </div>
+
+      <div class="build" data-build>
+        <p class="build__count" aria-hidden="true">
+          <span class="build__num" data-count>0</span>
+          <span class="build__of">of <span data-total>1,500</span> slates laid</span>
+        </p>
+        <ol class="build__steps">
+          {steps.map((s, i) => (
+            <li class="build__step" data-step={i}>
+              <span class="build__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="build__title">{s.title}</span>
+              <span class="build__text"><span>{s.text}</span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="build__done" data-done>
+          Finished. <a class="link" href="#work">See a real re-roof</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="asm__hint" data-hint aria-hidden="true">
+      <span>Scroll to build the roof</span>
+      <svg viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="1.5" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
+    </p>
+    <div class="asm__shade" data-shade aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  import { initAssembly } from "../scripts/assembly";
+  initAssembly();
+</script>
+
+<style>
+  .asm {
+    --scrub: 430svh;
+    position: relative;
+    height: calc(var(--scrub) + 200svh);
+    background: var(--slate-900);
+  }
+  .asm__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    color: var(--stone-50);
+  }
+  .asm__visual {
+    position: absolute;
+    inset: 0;
+    transform-origin: 60% 40%;
+  }
+  .asm__poster,
+  .asm__poster img,
+  .asm__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .asm__poster img {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  .asm__poster--end {
+    opacity: 0;
+  }
+  .asm__canvas {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .asm.is-live .asm__canvas {
+    opacity: 1;
+  }
+  .asm__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(25 28 32 / 0.82) 0%, rgb(25 28 32 / 0.5) 34%, rgb(25 28 32 / 0) 56%),
+      linear-gradient(0deg, rgb(25 28 32 / 0.55) 0%, rgb(25 28 32 / 0) 30%);
+  }
+  .asm__shade {
+    position: absolute;
+    inset: 0;
+    background: var(--slate-950);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .asm__layer {
+    position: absolute;
+    inset: calc(var(--bar-h) + var(--head-h)) 0 0;
+    padding: clamp(1.5rem, 6vh, 4rem) var(--gutter) clamp(2rem, 7vh, 4.5rem);
+    display: grid;
+    align-items: center;
+    pointer-events: none;
+  }
+  .asm__layer > * {
+    grid-area: 1 / 1;
+    pointer-events: auto;
+  }
+
+  .hero {
+    max-width: 36rem;
+    will-change: opacity, transform;
+  }
+  .hero__tag {
+    color: var(--stone-100);
+    background: rgb(255 255 255 / 0.08);
+    margin-bottom: 1.4rem;
+  }
+  .hero__title {
+    font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.2rem);
+    font-weight: 650;
+    font-stretch: 84%;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .hero__lead {
+    margin-top: 1.4rem;
+    max-width: 31rem;
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+    color: rgb(243 240 234 / 0.86);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .hero__actions .btn--ghost {
+    color: var(--stone-50);
+  }
+
+  .build {
+    max-width: 23rem;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .build__count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 1.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .build__num {
+    font-size: clamp(2.8rem, 2rem + 2.6vw, 4.2rem);
+    font-weight: 600;
+    font-stretch: 78%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    min-width: 3.2ch;
+  }
+  .build__of {
+    color: var(--slate-300);
+    font-size: 0.95rem;
+  }
+  .build__steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+    counter-reset: step;
+  }
+  .build__step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 0.75rem;
+    padding: 0.55rem 0;
+    color: rgb(243 240 234 / 0.42);
+    transition: color 0.3s ease;
+  }
+  .build__n {
+    grid-row: 1 / span 2;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2rem;
+  }
+  .build__title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    position: relative;
+  }
+  .build__title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.3rem;
+    height: 2px;
+    width: calc(var(--fill, 0) * 100%);
+    max-width: 100%;
+    background: var(--clay-soft);
+    opacity: 0.85;
+  }
+  .build__text {
+    display: grid;
+    grid-template-rows: 0fr;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: rgb(243 240 234 / 0.8);
+    transition: grid-template-rows 0.35s var(--ease-out);
+  }
+  .build__text > span {
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0.55rem;
+  }
+  .build__step.is-active {
+    color: var(--stone-50);
+  }
+  .build__step.is-active .build__text {
+    grid-template-rows: 1fr;
+  }
+  .build__step.is-done {
+    color: rgb(243 240 234 / 0.66);
+  }
+  .build__done {
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease, transform 0.4s var(--ease-out);
+  }
+  .asm.is-finished .build__done {
+    opacity: 1;
+    transform: none;
+  }
+
+  .asm__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1.4rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: rgb(243 240 234 / 0.75);
+    transition: opacity 0.3s ease;
+  }
+  .asm__hint svg {
+    width: 0.9rem;
+  }
+  .asm__hint circle {
+    animation: hint 1.8s ease-in-out infinite;
+  }
+  @keyframes hint {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    60% {
+      transform: translateY(7px);
+      opacity: 0.2;
+    }
+  }
+
+  /* Phones: shorter scrub, roof in the upper half, copy anchored low */
+  @media (max-aspect-ratio: 1/1) {
+    .asm {
+      --scrub: 260svh;
+    }
+    .asm__scrim {
+      background: linear-gradient(0deg, rgb(25 28 32 / 0.94) 0%, rgb(25 28 32 / 0.78) 38%, rgb(25 28 32 / 0) 62%);
+    }
+    .asm__layer {
+      align-items: end;
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    }
+    .hero__title {
+      font-size: clamp(2.3rem, 1.2rem + 6vw, 3.6rem);
+    }
+    .hero__tag {
+      margin-bottom: 1rem;
+    }
+    .hero__lead {
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .hero__actions {
+      margin-top: 1.4rem;
+    }
+    .hero__actions .btn {
+      flex: 1 1 10rem;
+    }
+    .build {
+      max-width: none;
+    }
+    .build__count {
+      margin-bottom: 0.6rem;
+    }
+    .build__step:not(.is-active) {
+      display: none;
+    }
+    .build {
+      transition: translate 0.3s var(--ease-out);
+    }
+    :global(html.mcta-on) .build {
+      translate: 0 calc(-4.5rem - env(safe-area-inset-bottom));
+    }
+    .asm__hint {
+      display: none;
+    }
+  }
+
+  /* Reduced motion (or no WebGL): a composed still of the finished roof */
+  .asm.is-still {
+    height: auto;
+  }
+  .asm.is-still .asm__stage {
+    position: relative;
+    min-height: 100svh;
+  }
+  .asm.is-still .asm__poster--end {
+    opacity: 1;
+  }
+  .asm.is-still .asm__poster--start,
+  .asm.is-still .asm__canvas,
+  .asm.is-still .asm__hint,
+  .asm.is-still .build {
+    display: none;
+  }
+</style>

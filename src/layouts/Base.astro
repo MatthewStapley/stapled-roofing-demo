@@ -1,0 +1,29 @@
+---
+import "../styles/global.css";
+import { brand } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${brand.fullName} | Full slate re-roofs in Leeds (Stapled. demo)`,
+  description = `${brand.fullName} is a fictional roofing business. This is a Stapled. website concept showing how a slate re-roofing company could present its work and take quote requests.`,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#23272c" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

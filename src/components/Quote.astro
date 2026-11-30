@@ -1,0 +1,469 @@
+---
+import { brand, jobTypes } from "../data/site";
+---
+<section id="quote" class="quote" aria-labelledby="quote-title">
+  <div class="wrap quote__grid">
+    <div class="quote__intro">
+      <h2 id="quote-title" class="section-title">Request a quote</h2>
+      <p class="quote__lead">Three short steps. We use them to arrange a visit to look at the roof, then send a written, itemised quote.</p>
+      <ol class="quote__next">
+        <li>We reply to arrange a survey visit.</li>
+        <li>We look at the roof, loft and gutters.</li>
+        <li>You get a written quote to read in your own time.</li>
+      </ol>
+      <p class="quote__phone">Rather talk? <a class="link" href={brand.phoneHref}>{brand.phone}</a> <span>(demo number, it won’t connect)</span></p>
+      <div class="demo-note" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 10.5v6M12 7.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        <p><strong>This is a demo form.</strong> Nothing you type leaves this page. It isn’t sent, saved or stored anywhere, and it’s gone when you reload or press “Clear my details”.</p>
+      </div>
+    </div>
+
+    <div class="qcard" data-quote>
+      <div class="qcard__progress" aria-hidden="true">
+        <span data-pbar></span>
+      </div>
+      <div class="qcard__meta">
+        <p class="qcard__count" data-count-label>Step 1 of 3</p>
+        <p class="qcard__demo">Demo form: nothing is sent or stored</p>
+      </div>
+
+      <form novalidate data-form autocomplete="on">
+        <!-- Step 1 -->
+        <fieldset class="qstep" data-qstep="1">
+          <legend tabindex="-1" class="qstep__title">Where is the property?</legend>
+          <div class="field">
+            <label for="q-postcode">Postcode</label>
+            <input id="q-postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. LS6 2AB" aria-describedby="q-postcode-hint q-postcode-msg" required />
+            <p class="field__hint" id="q-postcode-hint">A full postcode or just the first part, like LS6.</p>
+            <p class="field__msg" id="q-postcode-msg" data-msg="postcode" aria-live="polite"></p>
+          </div>
+          <div class="qstep__actions">
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="qstep" data-qstep="2" hidden>
+          <legend tabindex="-1" class="qstep__title">What does the roof need?</legend>
+          <div class="field" role="radiogroup" aria-labelledby="q-job-label" aria-describedby="q-job-msg">
+            <p class="field__label" id="q-job-label">Type of job</p>
+            <div class="jobs">
+              {jobTypes.map((j, i) => (
+                <label class:list={["job-opt", { "job-opt--main": i === 0 }]}>
+                  <input type="radio" name="job" value={j.id} />
+                  <span>{j.label}</span>
+                </label>
+              ))}
+            </div>
+            <p class="field__msg" id="q-job-msg" data-msg="job" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="q-property">Property <span class="opt">(optional)</span></label>
+            <select id="q-property" name="property">
+              <option value="">Choose one</option>
+              <option>Terraced house</option>
+              <option>Semi-detached house</option>
+              <option>Detached house</option>
+              <option>Bungalow</option>
+              <option>Flats or other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="q-notes">Anything we should know? <span class="opt">(optional)</span></label>
+            <textarea id="q-notes" name="notes" rows="3" maxlength="600" placeholder="For example: slipped slates at the back, leak by the chimney"></textarea>
+          </div>
+          <div class="qstep__actions">
+            <button type="button" class="btn btn--quiet" data-back>Back</button>
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="qstep" data-qstep="3" hidden>
+          <legend tabindex="-1" class="qstep__title">How should we get in touch?</legend>
+          <div class="field">
+            <label for="q-name">Your name</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" aria-describedby="q-name-msg" required />
+            <p class="field__msg" id="q-name-msg" data-msg="name" aria-live="polite"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-phone">Phone</label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="q-contact-hint q-contact-msg" />
+            </div>
+            <div class="field">
+              <label for="q-email">Email</label>
+              <input id="q-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="q-contact-hint q-contact-msg" />
+            </div>
+          </div>
+          <p class="field__hint" id="q-contact-hint">A phone number or an email is enough.</p>
+          <p class="field__msg" id="q-contact-msg" data-msg="contact" aria-live="polite"></p>
+          <div class="qstep__actions">
+            <button type="button" class="btn btn--quiet" data-back>Back</button>
+            <button type="submit" class="btn" data-submit>Send demo request</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Done -->
+      <div class="qdone" data-done hidden>
+        <h3 class="qstep__title" tabindex="-1" data-done-title>Demo request complete</h3>
+        <p class="qdone__lead">On a live site this would now reach {brand.name}. In this demo, <strong>nothing was sent or stored</strong>. Here is what the roofer would receive:</p>
+        <dl class="qdone__summary" data-summary></dl>
+        <div class="qstep__actions">
+          <button type="button" class="btn" data-clear>Clear my details</button>
+          <button type="button" class="btn btn--quiet" data-edit>Edit request</button>
+        </div>
+        <p class="qdone__cleared" data-cleared aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initQuote } from "../scripts/quote";
+  initQuote();
+</script>
+
+<style>
+  .quote {
+    background: var(--stone-100);
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+  .quote__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .quote__lead {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 30rem;
+  }
+  .quote__next {
+    margin: 1.75rem 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.4rem;
+    max-width: 30rem;
+  }
+  .quote__next li::marker {
+    color: var(--clay);
+    font-weight: 650;
+  }
+  .quote__phone {
+    margin-bottom: 2rem;
+  }
+  .quote__phone span {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .demo-note {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: 0.75rem;
+    max-width: 30rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-m);
+    background: var(--stone-50);
+    border: 1px solid var(--stone-200);
+    font-size: 0.95rem;
+  }
+  .demo-note svg {
+    width: 1.4rem;
+    color: var(--clay);
+    margin-top: 0.1rem;
+  }
+
+  .qcard {
+    background: #fbfaf7;
+    border-radius: 10px;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 1px 2px rgb(40 34 24 / 0.06),
+      0 18px 50px -20px rgb(40 34 24 / 0.25);
+    scroll-margin-top: calc(var(--bar-h) + var(--head-h) + 1rem);
+  }
+  .qcard__progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--stone-200);
+    overflow: hidden;
+  }
+  .qcard__progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--clay);
+    transform-origin: left;
+    transform: scaleX(0.333);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .qcard__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0.75rem 0 1.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .qcard__demo {
+    font-weight: 560;
+    color: var(--clay-deep);
+  }
+  .qstep {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .qstep__title {
+    padding: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+    font-weight: 640;
+    font-stretch: 90%;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    outline: none;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    min-width: 0;
+  }
+  .field label,
+  .field__label {
+    font-weight: 600;
+    font-size: 0.975rem;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--stone-400);
+    border-radius: var(--radius-s);
+    background: #fff;
+    font-size: 1.05rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 5.5rem;
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--stone-700);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--clay);
+    box-shadow: 0 0 0 3px rgb(164 85 59 / 0.2);
+  }
+  .field input[aria-invalid="true"] {
+    border-color: #a8321f;
+  }
+  #q-postcode {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    max-width: 14rem;
+  }
+  #q-postcode::placeholder {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .field__hint {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .field__msg {
+    font-size: 0.95rem;
+    font-weight: 520;
+  }
+  .field__msg:empty {
+    display: none;
+  }
+  .field__msg[data-tone="error"] {
+    color: #a8321f;
+  }
+  .field__msg[data-tone="ok"] {
+    color: #2f6a45;
+  }
+  .field__msg[data-tone="info"] {
+    color: var(--stone-700);
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .field-row .field {
+    margin-bottom: 0.4rem;
+  }
+  #q-contact-msg {
+    margin-top: 0.4rem;
+  }
+
+  .jobs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .job-opt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid var(--stone-200);
+    border-radius: var(--radius-s);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 540 !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .job-opt--main {
+    grid-column: 1 / -1;
+  }
+  .job-opt:hover {
+    border-color: var(--stone-400);
+  }
+  .job-opt input {
+    appearance: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0;
+    flex: none;
+    border: 1.5px solid var(--stone-400) !important;
+    border-radius: 50% !important;
+    background: #fff;
+    display: grid;
+    place-items: center;
+  }
+  .job-opt input::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--clay);
+    scale: 0;
+    transition: scale 0.15s var(--ease-out);
+  }
+  .job-opt input:checked::before {
+    scale: 1;
+  }
+  .job-opt input:checked {
+    border-color: var(--clay) !important;
+  }
+  .job-opt:has(input:checked) {
+    border-color: var(--clay);
+    background: #fdf6f2;
+  }
+  .job-opt:has(input:focus-visible) {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+  }
+  .job-opt input:focus {
+    box-shadow: none !important;
+  }
+
+  .qstep__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .qstep__actions [data-next],
+  .qstep__actions [data-submit] {
+    min-width: 10rem;
+  }
+  [data-qstep="2"] .qstep__actions,
+  [data-qstep="3"] .qstep__actions {
+    justify-content: space-between;
+  }
+
+  .qdone__lead {
+    color: var(--ink-soft);
+  }
+  .qdone__summary {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--stone-200);
+  }
+  .qdone__summary div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--stone-200);
+  }
+  .qdone__summary dt {
+    color: var(--ink-soft);
+  }
+  .qdone__summary dd {
+    overflow-wrap: anywhere;
+  }
+  .qdone__cleared {
+    margin-top: 1rem;
+    font-weight: 520;
+    color: #2f6a45;
+  }
+  .qdone__cleared:empty {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .quote__grid {
+      grid-template-columns: 1fr;
+    }
+    .qcard {
+      order: -1;
+    }
+    .quote__intro {
+      display: contents;
+    }
+    .quote__intro > h2 {
+      order: -2;
+    }
+    .quote__intro > .quote__lead {
+      order: -2;
+      margin-top: -0.75rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .field-row,
+    .jobs {
+      grid-template-columns: 1fr;
+    }
+    .qstep__actions .btn {
+      flex: 1;
+      min-width: 0;
+    }
+    .qstep__actions [data-back] {
+      flex: 0 0 auto;
+    }
+    .qcard {
+      margin-inline: calc(var(--gutter) * -0.5);
+    }
+    .qdone__summary div {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>

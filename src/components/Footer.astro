@@ -1,0 +1,102 @@
+---
+import { brand, stapled } from "../data/site";
+import Mark from "./Mark.astro";
+---
+<footer class="foot on-dark">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <Mark />
+      <p class="foot__name">{brand.fullName}</p>
+      <p class="foot__strap">{brand.strap}</p>
+      <p class="foot__contact">
+        <a href={brand.phoneHref}>{brand.phone}</a><br />
+        <span>{brand.email}</span>
+      </p>
+    </div>
+
+    <section id="about-demo" class="foot__demo" aria-labelledby="about-demo-title">
+      <h2 id="about-demo-title">About this demo</h2>
+      <p>
+        This is a website concept by <a class="link" href={stapled.url} rel="noopener">Stapled.</a>, built to show how a roofing business could present its work online. {brand.fullName} is fictional.
+      </p>
+      <ul>
+        <li>The project and service photos are AI-generated illustrations, made for this demo. A real site would use the roofer’s own photos.</li>
+        <li>The 3D roof at the top is an original model built in code. It isn’t a photo of a real job.</li>
+        <li>The phone number is from Ofcom’s range reserved for drama, so it can’t reach anyone. The email address uses a reserved example domain.</li>
+        <li>The quote form is a demo. Nothing you enter is sent or stored.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="wrap foot__base">
+    <p>Website concept by Stapled. No real business is represented.</p>
+    <a href="#top" class="link">Back to top</a>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    background: var(--slate-950);
+    color: var(--stone-100);
+    padding-top: clamp(3.5rem, 8vw, 6rem);
+    padding-bottom: calc(2rem + var(--mcta-space, 0px));
+  }
+  .foot__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .foot__brand :global(.mark) {
+    width: 2.8rem;
+    color: var(--stone-50);
+  }
+  .foot__name {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    font-weight: 650;
+    font-stretch: 86%;
+  }
+  .foot__strap {
+    color: var(--slate-300);
+  }
+  .foot__contact {
+    margin-top: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .foot__contact span {
+    color: var(--slate-300);
+  }
+  .foot__demo h2 {
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+  }
+  .foot__demo p {
+    margin-top: 0.75rem;
+    color: rgb(231 226 216 / 0.85);
+    max-width: 40rem;
+  }
+  .foot__demo ul {
+    margin-top: 1rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--slate-300);
+    max-width: 44rem;
+    font-size: 0.95rem;
+  }
+  .foot__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: 0.9rem;
+    color: var(--slate-300);
+  }
+  @media (max-width: 760px) {
+    .foot__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

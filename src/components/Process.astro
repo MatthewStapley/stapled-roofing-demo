@@ -1,0 +1,99 @@
+---
+import { process } from "../data/site";
+---
+<section id="process" class="proc" aria-labelledby="proc-title">
+  <div class="wrap proc__grid">
+    <div class="proc__intro">
+      <h2 id="proc-title" class="section-title">How a re‑roof runs</h2>
+      <p>From the first visit to the last slate. You know what is happening on your roof, and when.</p>
+    </div>
+    <ol class="proc__list">
+      {process.map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proc {
+    background: var(--stone-50);
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+  .proc__grid {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.8fr) 1.6fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .proc__intro {
+    position: sticky;
+    top: calc(var(--bar-h) + var(--head-h) + 2rem);
+  }
+  .proc__intro p {
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+    max-width: 24rem;
+    font-size: 1.1rem;
+  }
+  .proc__list {
+    list-style: none;
+    padding: 0;
+    counter-reset: p;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 clamp(1.5rem, 4vw, 3rem);
+  }
+  .proc__list li {
+    counter-increment: p;
+    padding: 1.5rem 0 1.75rem;
+    border-top: 1.5px solid var(--slate-700);
+  }
+  .proc__list li::before {
+    content: counter(p);
+    display: block;
+    font-size: 2.6rem;
+    font-weight: 500;
+    font-stretch: 78%;
+    line-height: 1;
+    color: var(--clay);
+    margin-bottom: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .proc__list h3 {
+    font-size: 1.3rem;
+    font-stretch: 92%;
+    letter-spacing: -0.01em;
+  }
+  .proc__list p {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 860px) {
+    .proc__grid {
+      grid-template-columns: 1fr;
+    }
+    .proc__intro {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .proc__list {
+      grid-template-columns: 1fr;
+    }
+    .proc__list li {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      column-gap: 0.75rem;
+      padding: 1.1rem 0 1.25rem;
+    }
+    .proc__list li::before {
+      grid-row: 1 / span 2;
+      font-size: 1.9rem;
+      margin: 0;
+    }
+  }
+</style>

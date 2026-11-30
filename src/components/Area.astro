@@ -1,0 +1,108 @@
+---
+import { area } from "../data/site";
+const leeds = area.towns.find((t) => t.base)!;
+---
+<section id="area" class="area on-dark" aria-labelledby="area-title">
+  <div class="wrap area__grid">
+    <div class="area__text">
+      <h2 id="area-title" class="section-title">Where we work</h2>
+      <p class="area__lead">{area.summary}</p>
+      <p class="area__sub">Postcode areas we cover:</p>
+      <ul class="area__codes" aria-label="Postcode areas">
+        {area.postcodes.map((p) => <li>{p}</li>)}
+      </ul>
+      <p class="area__note">Just outside? Send the request anyway and we will tell you straight away if we can help.</p>
+      <a class="btn" href="#quote" data-quote-link data-focus="postcode">Check your postcode</a>
+    </div>
+
+    <figure class="map" aria-label="Schematic map of the service area around Leeds">
+      <svg viewBox="-8 -6 116 112" role="img" aria-labelledby="map-desc">
+        <desc id="map-desc">Schematic map with Leeds at the centre and the towns we cover around it: {area.towns.map((t) => t.name).join(", ")}.</desc>
+        <defs>
+          <pattern id="slate-grid" width="6" height="3.6" patternUnits="userSpaceOnUse">
+            <path d="M0 3.5h6M3 0v1.8M0 1.8h6M6 1.8v1.8M0 1.8v1.8" stroke="rgb(255 255 255 / 0.05)" stroke-width="0.25" fill="none" />
+          </pattern>
+        </defs>
+        <rect x="-8" y="-6" width="116" height="112" fill="url(#slate-grid)" />
+        <circle cx={leeds.x} cy={leeds.y} r="42" fill="rgb(164 85 59 / 0.1)" stroke="rgb(231 195 179 / 0.5)" stroke-width="0.35" stroke-dasharray="1.2 1.2" />
+        <circle cx={leeds.x} cy={leeds.y} r="24" fill="none" stroke="rgb(231 195 179 / 0.25)" stroke-width="0.3" />
+        {area.towns.map((t) => (
+          <g>
+            {!t.base && <line x1={leeds.x} y1={leeds.y} x2={t.x} y2={t.y} stroke="rgb(255 255 255 / 0.12)" stroke-width="0.3" />}
+            <circle cx={t.x} cy={t.y} r={t.base ? 2.2 : 1.2} fill={t.base ? "#c4664a" : "#e7e2d8"} />
+            <text x={t.x + (t.x > 75 ? -3 : 3)} y={t.y + 1.2} text-anchor={t.x > 75 ? "end" : "start"} font-size={t.base ? 4 : 3.2} font-weight={t.base ? 650 : 500} fill={t.base ? "#f3f0ea" : "#cfc9be"}>{t.name}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption>Not to scale. Town positions are approximate.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .area {
+    background: var(--slate-900);
+    color: var(--stone-50);
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+  .area__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .area__lead {
+    margin-top: 1.25rem;
+    font-size: 1.2rem;
+    max-width: 30rem;
+    color: rgb(243 240 234 / 0.88);
+  }
+  .area__sub {
+    margin-top: 2rem;
+    color: var(--slate-300);
+    font-size: 0.95rem;
+  }
+  .area__codes {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .area__codes li {
+    min-width: 3.4rem;
+    padding: 0.45rem 0.8rem;
+    text-align: center;
+    border: 1.5px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-s);
+    font-weight: 620;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .area__note {
+    color: var(--slate-300);
+    max-width: 28rem;
+    margin-bottom: 1.75rem;
+  }
+  .map {
+    background: var(--slate-800);
+    border-radius: var(--radius-m);
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .map svg {
+    width: 100%;
+    height: auto;
+    font-family: var(--font);
+  }
+  .map figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--slate-300);
+  }
+  @media (max-width: 860px) {
+    .area__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

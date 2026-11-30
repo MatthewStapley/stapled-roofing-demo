@@ -1,0 +1,283 @@
+---
+import { brand, stapled } from "../data/site";
+import Mark from "./Mark.astro";
+const nav = [
+  { label: "Our work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "How it runs", href: "#process" },
+  { label: "Area", href: "#area" },
+];
+---
+<div class="chrome" data-chrome>
+  <!-- Always visible and never dismissible, so the concept can't be mistaken for a real business. -->
+  <div class="demobar">
+    <a href={stapled.url} class="demobar__brand" rel="noopener">Stapled.<span>Demo</span></a>
+    <p class="demobar__note">
+      <span class="wide">{brand.fullName} is a fictional business. </span>Website concept<span class="wide">, projects are illustrations</span>
+    </p>
+    <a href="#about-demo" class="demobar__link">About this demo</a>
+  </div>
+
+  <header class="head on-dark">
+    <a href="#top" class="head__logo" aria-label={`${brand.fullName}, back to top`}>
+      <Mark />
+      <span class="head__name">Ridge <i>&amp;</i> Row</span>
+    </a>
+    <nav class="head__nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="head__actions">
+      <a class="head__phone" href={brand.phoneHref}>{brand.phone}</a>
+      <a class="btn head__cta" href="#quote" data-quote-link>Request a quote</a>
+      <button class="head__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu on-dark" id="menu" hidden data-menu>
+    <ul>
+      {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      <li><a href="#quote" data-menu-link>Request a quote</a></li>
+    </ul>
+    <p>Call <a href={brand.phoneHref}>{brand.phone}</a> <small>(demo number)</small></p>
+  </div>
+</div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]")!;
+  const menu = document.querySelector<HTMLElement>("[data-menu]")!;
+  const set = (open: boolean) => {
+    btn.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+  };
+  btn.addEventListener("click", () => set(menu.hidden === true));
+  menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => set(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) {
+      set(false);
+      btn.focus();
+    }
+  });
+  // header gains a solid backing once the page has scrolled away from the very top
+  const chrome = document.querySelector<HTMLElement>("[data-chrome]")!;
+  const onScroll = () => chrome.classList.toggle("is-scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+
+<style>
+  .chrome {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+  }
+  .demobar {
+    height: var(--bar-h);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+    background: #0f1114;
+    color: #e9e6df;
+    font-size: 0.8125rem;
+  }
+  .demobar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .demobar__brand span {
+    padding: 0.05rem 0.4rem;
+    border-radius: 2px;
+    background: #c8f560;
+    color: #1a2405;
+    font-weight: 620;
+  }
+  .demobar__note {
+    text-align: center;
+    color: #c3c0b8;
+  }
+  .demobar__link {
+    white-space: nowrap;
+    text-underline-offset: 0.2em;
+  }
+  .demobar a {
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .head {
+    height: var(--head-h);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-inline: var(--gutter);
+    color: var(--stone-50);
+    background: linear-gradient(to bottom, rgb(25 28 32 / 0.7), rgb(25 28 32 / 0));
+    transition: background-color 0.25s ease;
+  }
+  .is-scrolled .head {
+    background: rgb(29 33 38 / 0.9);
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  .head__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+  .head__name {
+    font-size: 1.3rem;
+    font-weight: 680;
+    font-stretch: 82%;
+    letter-spacing: -0.01em;
+  }
+  .head__name i {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--clay-soft);
+  }
+  .head__nav {
+    margin-left: auto;
+  }
+  .head__nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .head__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    text-decoration: none;
+    font-size: 0.975rem;
+    font-weight: 500;
+    color: rgb(243 240 234 / 0.82);
+    border-radius: var(--radius-s);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .head__nav a:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.07);
+  }
+  .head__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .head__phone {
+    font-variant-numeric: tabular-nums;
+    font-weight: 560;
+    text-decoration: none;
+    color: rgb(243 240 234 / 0.9);
+    white-space: nowrap;
+  }
+  .head__phone:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .head__cta {
+    min-height: 2.6rem;
+    padding-block: 0.5rem;
+  }
+  .head__menu {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius-s);
+    background: transparent;
+    cursor: pointer;
+    place-items: center;
+  }
+  .head__menu svg {
+    width: 1.4rem;
+  }
+  .head__menu[aria-expanded="true"] {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .menu {
+    background: var(--slate-900);
+    color: var(--stone-50);
+    padding: 0.5rem var(--gutter) 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.35);
+  }
+  .menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+  }
+  .menu li + li {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .menu a {
+    display: flex;
+    min-height: 3.1rem;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 560;
+    text-decoration: none;
+  }
+  .menu p {
+    color: var(--slate-300);
+    font-size: 0.95rem;
+  }
+  .menu p a {
+    display: inline;
+    font-size: inherit;
+    color: var(--stone-50);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1080px) {
+    .head__phone {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .head__nav {
+      display: none;
+    }
+    .head__actions {
+      margin-left: auto;
+    }
+    .head__menu {
+      display: grid;
+    }
+  }
+  @media (max-width: 760px) {
+    .demobar .wide {
+      display: none;
+    }
+  }
+  @media (max-width: 520px) {
+    .head__cta {
+      display: none;
+    }
+    .demobar {
+      grid-template-columns: auto 1fr;
+    }
+    .demobar__note {
+      text-align: right;
+    }
+    .demobar__link {
+      display: none !important;
+    }
+  }
+</style>

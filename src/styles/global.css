@@ -1,0 +1,261 @@
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+
+:root {
+  /* slate */
+  --slate-950: #191c20;
+  --slate-900: #23272c;
+  --slate-800: #2d3238;
+  --slate-700: #3c434b;
+  --slate-500: #6a737d;
+  --slate-300: #a9b0b7;
+  /* stone */
+  --stone-50: #f3f0ea;
+  --stone-100: #e7e2d8;
+  --stone-200: #d6cfc1;
+  --stone-400: #a89f8e;
+  --stone-700: #5c5548;
+  /* accents */
+  --clay: #a4553b;
+  --clay-deep: #8a4430;
+  --clay-soft: #e7c3b3;
+  --lead: #8c949b;
+
+  --ink: #1d2126;
+  --ink-soft: #4a4f56;
+
+  --font: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --bar-h: 2.25rem;
+  --head-h: 4rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max: 82rem;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + var(--head-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  background: var(--stone-100);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 640;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--clay-soft);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  background: var(--stone-50);
+  color: var(--ink);
+  border-radius: var(--radius-s);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 0.75rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--clay);
+  --btn-fg: #fff;
+  --btn-bd: var(--clay);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid var(--btn-bd);
+  border-radius: var(--radius-s);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover {
+  --btn-bg: var(--clay-deep);
+  --btn-bd: var(--clay-deep);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  --btn-bd: color-mix(in srgb, currentColor 45%, transparent);
+}
+.btn--ghost:hover {
+  --btn-bg: color-mix(in srgb, currentColor 9%, transparent);
+  --btn-bd: currentColor;
+}
+.btn--quiet {
+  --btn-bg: var(--stone-50);
+  --btn-fg: var(--ink);
+  --btn-bd: var(--stone-200);
+}
+.btn--quiet:hover {
+  --btn-bg: #fff;
+  --btn-bd: var(--stone-400);
+}
+.btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 0.15s ease;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* small sentence-case label used for honest status tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  line-height: 1.3;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.tag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--clay);
+}
+
+.section-title {
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  font-stretch: 88%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
